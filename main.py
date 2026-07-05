@@ -1,15 +1,27 @@
 from config import Config
 from core.graph import app
-from core.states import Project
+from core.states import ProjectContext, ProjectIdentity
+# from core.states import Project
 
-current_project = Project(project_name="Dev Mentor", vault_path=Config.OBSIDIAN_VAUILT_PATH, code_path=None)
+# current_project = Project(project_name="Dev Mentor", vault_path=Config.OBSIDIAN_VAUILT_PATH, code_path=None)
 
 if __name__ == "__main__":
-    project_path = Config.OBSIDIAN_VAUILT_PATH
+
+    current_project = ProjectContext(
+        identity=ProjectIdentity(
+            project_name="testig",
+            code_path=Config.CODE_PATH,
+            vault_path=Config.VAUILT_PATH,
+            goal=""
+        ),
+        flow=None,
+        Knowledgd=None
+    )
+    
     user_question = input("질문을 입력하세요 : ")
     inputs = {
         "user_input": user_question,
-        "project": current_project
+        "context": current_project
         }
     # 대화 메모리. 스레드 1번의 대화라고 설정함. 이후에 같은 스레드의 대화는 이전 내용의 기억함
     config = {"configurable": {"thread_id": "1"}}
